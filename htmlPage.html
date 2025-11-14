@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>نظام طلاب - تصميم مدرسة (Bootstrap 3)</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <style>
+    body{font-family: "Tahoma", "Arial", sans-serif; background:#f4f7fb; color:#243b53}
+    .navbar-brand{font-weight:700; letter-spacing:0.6px}
+    .jumbotron{background: linear-gradient(135deg,#1e73be 0%, #2b9dd6 100%); color:#fff; border-radius:6px}
+    .hero-title{font-size:28px; font-weight:700}
+    .hero-sub{opacity:0.95}
+
+    .student-card{background:#fff; border-radius:10px; box-shadow:0 6px 20px rgba(36,59,83,0.08); padding:16px; margin-bottom:20px; transition:transform .18s ease, box-shadow .18s ease}
+    .student-card:hover{transform:translateY(-6px); box-shadow:0 10px 30px rgba(36,59,83,0.12)}
+    .student-photo{width:15%; height:15%; object-fit:cover; border-radius:8px; }
+    .student-name{font-size:18px; font-weight:700; margin-top:10px}
+    .student-meta{color:#6b7a8a; font-size:13px}
+    .badge-role{background:#2b9dd6; color:white; font-weight:600}
+
+    .controls{margin-bottom:18px}
+    .control-input{background:#fff; padding:10px 12px; border-radius:6px; border:1px solid #e1e8ef}
+    .student-information { position: fixed; top: 20%; border-radius: 15px ; height: 40%; width: 25%; right: 37%;z-index: 100;display: flex; align-items: center; justify-content: center;}
+    footer{margin-top:36px; padding:18px 0; color:#6b7480}
+    .student-information-inside { border-radius: 15px ; height: 90%; width: 90%;  right: 37%; display: flex; align-items: center; justify-content: center;}
+    #mark-table {width: 100%; font-size: 14px ;}
+    #add-student {position: fixed; top: 40%;  z-index: 100;    transform: translate(-50%, -50%); 
+    background: linear-gradient(135deg,#1e73be 0%, #2b9dd6 100%) ; gap: 20px ; padding: 20px ; display: none ;left: 50%; border-radius: 15px;box-shadow: 2px 4px 5px #000000;} 
+    #add-student form div {margin-top: 20px ; font-size: 14px ; padding: 10px 15px ;}
+    #btn-add-std {margin-top: 20px ;}
+    #update-student {position: fixed; top: 40%;  z-index: 100;    transform: translate(-50%, -50%); 
+    background: linear-gradient(135deg,#1e73be 0%, #2b9dd6 100%) ; gap: 20px ; padding: 20px ; display: none ;left: 50%; border-radius: 15px;box-shadow: 2px 4px 5px #000000;}
+    table thead th {text-align: right; margin-top: 10px ;padding-bottom: 10px ;}
+    #update-student form div {margin-top: 20px ; font-size: 14px ; padding: 10px 15px ;}
+    body {font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+    #update-add-std {margin-top: 10px ;}
+    </style>
+</head>
+<body dir="rtl">
+
+<nav class="navbar navbar-default">
+    <div class="container">
+        <div class="navbar-header navbar-right">
+            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#mainNav">
+            <span class="sr-only">تبديل التنقل</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            </button>
+            <a class="navbar-brand" href="#">مدرسة المستقبل</a>
+        </div>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="nav navbar-nav navbar-left">
+                <li><a href="#contact">اتصل بنا</a></li>
+                <li><a href="#about">عن المدرسة</a></li>
+                <li><a href="#students">الطلاب</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+  <div class="jumbotron">
+    <div class="row">
+      <div class="col-sm-12">
+        <h1 class="hero-title">أهلاً بك في لوحة إدارة طلاب المدرسة</h1>
+        <p class="hero-sub">قائمة  للطلاب مع تصفية سريعة وعرض معلومات أساسية — مبني باستخدام HTML، CSS و Bootstrap 3 , js and Jquery .</p>
+        <p><a class="btn btn-default btn-lg" href="#students" role="button">عرض الطلاب</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="row controls">
+    <div class="col-sm-6">
+      <div class="input-group">
+        <input id="searchInput" type="text" class="form-control control-input" placeholder="ابحث عن اسم الطالب أو الصف">
+        <span class="input-group-btn">
+          <button id="searchBtn" class="btn btn-primary" type="button">بحث</button>
+          <div id="add-student">
+            <h3>أضافة طالب جديد</h3>
+            <form action="">
+                <div class="form-group" >
+                    <label for=""> اسم الطالب </label>
+                    <input type="text" id="txt-stu-name" placeholder="اسم الطالب " required>
+                </div>
+                <div class="form-group">
+                    <label for=""> عمر الطالب </label>
+                    <input type="text" id="txt-stu-age"  placeholder="عمر الطالب " required>
+                </div>
+                <div class="form-group">
+                    <label for=""> الصف الدراسي </label>
+                    <select name="" id="txt-stu-grade" required>
+                        <option value="الأول">الأول</option>
+                        <option value="الثاني">الثاني</option>
+                        <option value="الثالث">الثالث</option>
+                        <option value="الرابع">الرابع</option>
+                    </select>
+                </div>
+                <table id="mark-table" >
+                    <thead>
+                        <th>العربي</th>
+                        <th>الرياضيات</th>
+                        <th>العلوم</th>
+                        <th>الانجليزي</th>
+                    </thead>
+                    <tbody>
+                        <td><input type="text" name="ar" id="txt-std-mark-ar" required></td>
+                        <td><input type="text" name="math" id="txt-std-mark-math" required></td>
+                        <td><input type="text" name="sin" id="txt-std-mark-sin" required></td>
+                        <td><input type="text" name="en" id="txt-std-mark-en" required></td>
+                    </tbody>
+                </table>
+                <button class="btn btn-primary btn-md" type="button" id="btn-add-std">أضافة طالب</button>
+            </form>
+          </div>
+          <!-- end add secion -->
+          <!-- start update secion -->
+          <div id="update-student">
+            <h3>أضافة طالب جديد</h3>
+            <form action="">
+                <div class="form-group" >
+                    <label for=""> اسم الطالب </label>
+                    <input type="text" id="txt-stu-name-up" placeholder="اسم الطالب " required>
+                </div>
+                <div class="form-group">
+                    <label for=""> عمر الطالب </label>
+                    <input type="text" id="txt-stu-age-up"  placeholder="عمر الطالب " required>
+                </div>
+                <div class="form-group">
+                    <label for=""> الصف الدراسي </label>
+                    <select name="" id="txt-stu-grade-up" required>
+                        <option value="الأول">الأول</option>
+                        <option value="الثاني">الثاني</option>
+                        <option value="الثالث">الثالث</option>
+                        <option value="الرابع">الرابع</option>
+                    </select>
+                </div>
+                <table id="mark-table" >
+                    <thead>
+                        <th>العربي</th>
+                        <th>الرياضيات</th>
+                        <th>العلوم</th>
+                        <th>الانجليزي</th>
+                    </thead>
+                    <tbody>
+                        <td><input type="text" name="ar" id="txt-std-mark-ar-up" required></td>
+                        <td><input type="text" name="math" id="txt-std-mark-math-up" required></td>
+                        <td><input type="text" name="sin" id="txt-std-mark-sin-up" required></td>
+                        <td><input type="text" name="en" id="txt-std-mark-en-up" required></td>
+                    </tbody>
+                </table>
+                <button class="btn btn-primary btn-md" type="button" id="update-add-std">تعديل بيانات طالب </button>
+            </form>
+          </div>
+        </span>
+      </div>
+    </div>
+    <div class="col-sm-3">
+      <select id="gradeFilter" class="form-control control-input">
+        <option value="all">كل الصفوف</option>
+        <option value="الأول">الصف الأول</option>
+        <option value="الثاني">الصف الثاني</option>
+        <option value="الثالث">الصف الثالث</option>
+        <option value="الرابع">الصف الرابع</option>
+      </select>
+    </div>
+    <div class="col-sm-3 text-left">
+      <a class="btn btn-default" id="addStudentBtn"><span class="glyphicon glyphicon-plus"></span> إضافة طالب</a>
+    </div>
+  </div>
+  <section id="students">
+    <div class="row" id="studentsContainer">
+
+    </div>
+</section>
+<div class="student-information">
+    <div class="student-information-inside"></div>
+</div>
+
+
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script src="js.js"></script>
+</body>
+</html>
